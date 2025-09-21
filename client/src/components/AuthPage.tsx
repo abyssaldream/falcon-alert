@@ -54,13 +54,38 @@ export default function AuthPage({ onSubmit }: AuthPageProps) {
             transition={{ duration: 0.5 }}
           >
             {/* Hero Text */}
-            <div className="text-center mb-8">
+            <div className="text-center mb-6">
               <h2 className="text-3xl font-semibold text-foreground mb-3">
                 Never miss a price move
               </h2>
               <p className="text-muted-foreground text-lg">
                 Get instant alerts when your favorite cryptocurrencies cross your target prices
               </p>
+            </div>
+
+            {/* Free Benefits Highlight */}
+            <div className="bg-primary/5 border border-primary/20 rounded-lg p-4 mb-6">
+              <h3 className="text-lg font-semibold text-foreground mb-3 text-center">
+                🎉 Start Free Today!
+              </h3>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                <li className="flex items-center gap-2">
+                  <div className="w-1.5 h-1.5 bg-primary rounded-full flex-shrink-0" />
+                  <span>1 free price alert to get started</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <div className="w-1.5 h-1.5 bg-primary rounded-full flex-shrink-0" />
+                  <span>Email notifications included</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <div className="w-1.5 h-1.5 bg-primary rounded-full flex-shrink-0" />
+                  <span>Access to 777+ cryptocurrencies</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <div className="w-1.5 h-1.5 bg-primary rounded-full flex-shrink-0" />
+                  <span>No credit card required</span>
+                </li>
+              </ul>
             </div>
 
             {/* Auth Card */}
