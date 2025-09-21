@@ -4,33 +4,18 @@ interface FalconLogoProps {
 
 export default function FalconLogo({ className = "w-8 h-8" }: FalconLogoProps) {
   return (
-    <svg 
-      className={className} 
-      viewBox="0 0 32 32" 
-      fill="none" 
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <path 
-        d="M16 2L26 12L16 22L6 12L16 2Z" 
-        fill="#8C52FF" 
-        stroke="#8C52FF" 
-        strokeWidth="1.5" 
-        strokeLinejoin="round"
-      />
-      <path 
-        d="M16 8L20 12L16 16L12 12L16 8Z" 
-        fill="white" 
-        stroke="white" 
-        strokeWidth="0.5"
-      />
-      <circle 
-        cx="16" 
-        cy="26" 
-        r="3" 
-        fill="#8C52FF" 
-        stroke="#8C52FF" 
-        strokeWidth="1"
-      />
-    </svg>
+    <div className={`${className} flex items-center justify-center`}>
+      <svg 
+        viewBox="0 0 2823 2709" 
+        fill="none" 
+        xmlns="http://www.w3.org/2000/svg"
+        className="w-full h-full"
+      >
+        <path 
+          d="M1623.7 1515.13V612.121L2246.17 889.951L1623.7 1515.13ZM435.33 2708.67L1198.72 1271.29L1533.59 1605.7L435.33 2708.67ZM0 0L1570.88 570.246V1568.18L0 0ZM2564.58 570.246H1659.69L2823 1089.44L2564.58 570.246Z" 
+          fill="#8C52FF"
+        />
+      </svg>
+    </div>
   );
 }

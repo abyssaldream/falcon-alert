@@ -102,18 +102,11 @@ export default function Navigation({ user, onLogout }: NavigationProps) {
                 </Button>
               </>
             ) : (
-              <>
-                <Link href="/">
-                  <Button variant="ghost" size="sm" data-testid="button-sign-in">
-                    Sign In
-                  </Button>
-                </Link>
-                <Link href="/pricing">
-                  <Button size="sm" data-testid="button-get-started">
-                    Get Started
-                  </Button>
-                </Link>
-              </>
+              <Link href="/">
+                <Button size="sm" data-testid="button-sign-in">
+                  Sign In
+                </Button>
+              </Link>
             )}
           </div>
         </div>
@@ -141,18 +134,11 @@ export default function Navigation({ user, onLogout }: NavigationProps) {
               })}
             </div>
             {!user && (
-              <div className="flex items-center gap-2">
-                <Link href="/">
-                  <Button variant="ghost" size="sm" className="text-xs">
-                    Sign In
-                  </Button>
-                </Link>
-                <Link href="/pricing">
-                  <Button size="sm" className="text-xs">
-                    Get Started
-                  </Button>
-                </Link>
-              </div>
+              <Link href="/">
+                <Button size="sm" className="text-xs">
+                  Sign In
+                </Button>
+              </Link>
             )}
           </div>
         </div>
