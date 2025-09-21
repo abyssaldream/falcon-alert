@@ -54,24 +54,45 @@ export default function AuthPage({ onSubmit, user, onLogout }: AuthPageProps) {
             {/* Hero Text */}
             <div className="mb-8">
               <h1 className="text-4xl font-bold text-foreground mb-4">
-                Falcon Alert
+                Never Miss a Crypto Move Again
               </h1>
               <h2 className="text-xl text-muted-foreground mb-6">
-                Get instant crypto price alerts
+                Lightning-fast price alerts for 1,000+ cryptocurrencies
               </h2>
-              <p className="text-muted-foreground">
-                Set your target prices. Get notified instantly via email when they're hit.
+              <p className="text-muted-foreground leading-relaxed">
+                Crypto moves 24/7. Set your buy/sell targets and get instant email & SMS alerts 
+                the moment your prices hit. No charts to watch, no FOMO, just precision timing.
               </p>
             </div>
 
-            {/* Simple Benefits */}
-            <div className="bg-primary/10 border border-primary/20 rounded-lg p-6 mb-8">
-              <div className="flex items-center justify-center gap-4 text-sm text-muted-foreground">
-                <span>✨ Start free</span>
-                <span>•</span>
-                <span>📧 Email alerts</span>
-                <span>•</span>
-                <span>🚀 1,000+ coins</span>
+            {/* Key Benefits */}
+            <div className="space-y-4 mb-8">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div className="bg-primary/5 border border-primary/10 rounded-lg p-4 text-center">
+                  <div className="text-2xl mb-2">⚡</div>
+                  <div className="text-sm font-medium text-foreground mb-1">Lightning Fast</div>
+                  <div className="text-xs text-muted-foreground">Alerts in under 30 seconds</div>
+                </div>
+                <div className="bg-primary/5 border border-primary/10 rounded-lg p-4 text-center">
+                  <div className="text-2xl mb-2">🎯</div>
+                  <div className="text-sm font-medium text-foreground mb-1">Precision Targets</div>
+                  <div className="text-xs text-muted-foreground">Set exact buy/sell prices</div>
+                </div>
+                <div className="bg-primary/5 border border-primary/10 rounded-lg p-4 text-center">
+                  <div className="text-2xl mb-2">📱</div>
+                  <div className="text-sm font-medium text-foreground mb-1">Multi-Channel</div>
+                  <div className="text-xs text-muted-foreground">Email & SMS notifications</div>
+                </div>
+              </div>
+              
+              <div className="bg-green-50 dark:bg-green-950/20 border border-green-200 dark:border-green-800/30 rounded-lg p-4">
+                <div className="flex items-center justify-center gap-2 text-sm">
+                  <span className="text-green-600 dark:text-green-400 font-medium">🚀 Join 1,000+ traders</span>
+                  <span className="text-muted-foreground">•</span>
+                  <span className="text-green-600 dark:text-green-400 font-medium">Start FREE</span>
+                  <span className="text-muted-foreground">•</span>
+                  <span className="text-green-600 dark:text-green-400 font-medium">No credit card</span>
+                </div>
               </div>
             </div>
 
@@ -103,12 +124,12 @@ export default function AuthPage({ onSubmit, user, onLogout }: AuthPageProps) {
                       ) : (
                         <>
                           <Mail className="w-5 h-5" />
-                          Get started free
+                          Send me my magic link
                         </>
                       )}
                     </Button>
                     <p className="text-xs text-muted-foreground">
-                      No password required • Click the link in your email to sign in
+                      No password required • Instant access • Free 1 alert included
                     </p>
                   </form>
                 ) : (
