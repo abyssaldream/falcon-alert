@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Plus, Bell, Activity, TrendingUp } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import Header from "./Header";
+import Navigation from "./Navigation";
 import AlertCard, { type Alert } from "./AlertCard";
 import CreateAlertModal from "./CreateAlertModal";
 import { type Coin } from "./CoinSearch";
@@ -97,7 +97,7 @@ export default function Dashboard({ user, onLogout }: DashboardProps) {
 
   return (
     <div className="min-h-screen bg-background">
-      <Header user={user} onLogout={onLogout} />
+      <Navigation user={user} onLogout={onLogout} />
       
       <main className="container max-w-6xl mx-auto px-4 py-8">
         {/* Stats Cards */}

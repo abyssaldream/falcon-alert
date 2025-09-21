@@ -1,0 +1,297 @@
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Switch } from "@/components/ui/switch";
+import { Check, Bell, Zap, Crown, Star } from "lucide-react";
+import { motion } from "framer-motion";
+import Navigation from "./Navigation";
+
+interface PricingPageProps {
+  user?: { email: string };
+  onLogout?: () => void;
+}
+
+const plans = {
+  monthly: [
+    {
+      name: "Starter",
+      price: "Free",
+      description: "Perfect for trying out Falcon Alert",
+      features: [
+        "1 price alert",
+        "Email notifications", 
+        "Basic coin search",
+        "Community support"
+      ],
+      popular: false,
+      cta: "Get Started",
+      icon: Bell
+    },
+    {
+      name: "Pro",
+      price: "$1",
+      period: "per month",
+      description: "Everything you need for serious crypto tracking",
+      features: [
+        "Unlimited price alerts",
+        "Email & SMS notifications",
+        "Advanced coin search",
+        "Priority support",
+        "Alert history",
+        "Custom price targets"
+      ],
+      popular: true,
+      cta: "Start Free Trial",
+      icon: Zap
+    },
+    {
+      name: "Enterprise",
+      price: "Custom",
+      description: "For teams and organizations",
+      features: [
+        "Everything in Pro",
+        "Team management",
+        "API access",
+        "Custom integrations",
+        "Dedicated support",
+        "SLA guarantee"
+      ],
+      popular: false,
+      cta: "Contact Sales",
+      icon: Crown
+    }
+  ],
+  yearly: [
+    {
+      name: "Starter", 
+      price: "Free",
+      description: "Perfect for trying out Falcon Alert",
+      features: [
+        "1 price alert",
+        "Email notifications",
+        "Basic coin search", 
+        "Community support"
+      ],
+      popular: false,
+      cta: "Get Started",
+      icon: Bell
+    },
+    {
+      name: "Pro",
+      price: "$10", 
+      period: "per year",
+      savings: "Save $2",
+      description: "Everything you need for serious crypto tracking",
+      features: [
+        "Unlimited price alerts",
+        "Email & SMS notifications", 
+        "Advanced coin search",
+        "Priority support",
+        "Alert history",
+        "Custom price targets"
+      ],
+      popular: true,
+      cta: "Start Free Trial",
+      icon: Zap
+    },
+    {
+      name: "Enterprise",
+      price: "Custom",
+      description: "For teams and organizations", 
+      features: [
+        "Everything in Pro",
+        "Team management",
+        "API access", 
+        "Custom integrations",
+        "Dedicated support",
+        "SLA guarantee"
+      ],
+      popular: false,
+      cta: "Contact Sales",
+      icon: Crown
+    }
+  ]
+};
+
+export default function PricingPage({ user, onLogout }: PricingPageProps) {
+  const [isYearly, setIsYearly] = useState(false);
+  
+  const currentPlans = isYearly ? plans.yearly : plans.monthly;
+
+  const handlePlanSelect = (planName: string) => {
+    console.log(`Selected plan: ${planName}`);
+    // todo: implement plan selection logic
+  };
+
+  return (
+    <div className="min-h-screen bg-background">
+      <Navigation user={user} onLogout={onLogout} />
+      
+      <main className="container max-w-6xl mx-auto px-4 py-12">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="text-center mb-12"
+        >
+          <h1 className="text-4xl font-bold text-foreground mb-4">
+            Pricing
+          </h1>
+          <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
+            Choose the best plan for you. Start free and upgrade when you need more alerts.
+          </p>
+
+          {/* Billing Toggle */}
+          <div className="flex items-center justify-center gap-4 mb-8">
+            <span className={`text-sm font-medium ${!isYearly ? 'text-foreground' : 'text-muted-foreground'}`}>
+              Monthly
+            </span>
+            <Switch
+              checked={isYearly}
+              onCheckedChange={setIsYearly}
+              data-testid="switch-billing-period"
+            />
+            <span className={`text-sm font-medium ${isYearly ? 'text-foreground' : 'text-muted-foreground'}`}>
+              Yearly
+            </span>
+            {isYearly && (
+              <Badge variant="default" className="bg-chart-1 text-white">
+                <Star className="w-3 h-3 mr-1" />
+                Save $2
+              </Badge>
+            )}
+          </div>
+        </motion.div>
+
+        {/* Pricing Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+          {currentPlans.map((plan, index) => {
+            const IconComponent = plan.icon;
+            
+            return (
+              <motion.div
+                key={plan.name}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                className="relative"
+              >
+                {plan.popular && (
+                  <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 z-10">
+                    <Badge className="bg-primary text-primary-foreground px-4 py-1 text-sm font-medium">
+                      Most Popular
+                    </Badge>
+                  </div>
+                )}
+                
+                <Card className={`h-full hover-elevate transition-all duration-300 ${
+                  plan.popular ? 'ring-2 ring-primary/20 shadow-lg' : ''
+                }`}>
+                  <CardHeader className="text-center pb-4">
+                    <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
+                      <IconComponent className="w-6 h-6 text-primary" />
+                    </div>
+                    <CardTitle className="text-2xl font-bold">{plan.name}</CardTitle>
+                    <div className="py-4">
+                      <div className="flex items-baseline justify-center gap-1">
+                        <span className="text-4xl font-bold text-foreground">
+                          {plan.price}
+                        </span>
+                        {plan.period && (
+                          <span className="text-muted-foreground text-sm">
+                            {plan.period}
+                          </span>
+                        )}
+                      </div>
+                      {(plan as any).savings && (
+                        <div className="mt-2">
+                          <Badge variant="outline" className="text-chart-1 border-chart-1/20 bg-chart-1/10">
+                            {(plan as any).savings}
+                          </Badge>
+                        </div>
+                      )}
+                    </div>
+                    <p className="text-muted-foreground text-sm">
+                      {plan.description}
+                    </p>
+                  </CardHeader>
+                  
+                  <CardContent className="space-y-6">
+                    <ul className="space-y-3">
+                      {plan.features.map((feature, featureIndex) => (
+                        <li key={featureIndex} className="flex items-start gap-3">
+                          <div className="w-5 h-5 bg-chart-1/10 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <Check className="w-3 h-3 text-chart-1" />
+                          </div>
+                          <span className="text-sm text-foreground">{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    
+                    <Button
+                      className="w-full"
+                      variant={plan.popular ? "default" : "outline"}
+                      size="lg"
+                      onClick={() => handlePlanSelect(plan.name)}
+                      data-testid={`button-select-${plan.name.toLowerCase()}`}
+                    >
+                      {plan.cta}
+                    </Button>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            );
+          })}
+        </div>
+
+        {/* FAQ Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.4 }}
+          className="mt-20 text-center"
+        >
+          <h2 className="text-3xl font-bold text-foreground mb-8">
+            Frequently Asked Questions
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto text-left">
+            <div>
+              <h3 className="text-lg font-semibold text-foreground mb-2">
+                How do price alerts work?
+              </h3>
+              <p className="text-muted-foreground">
+                We monitor cryptocurrency prices every 60 seconds using CoinGecko data. When your target price is reached, you'll get instant notifications via email and SMS.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold text-foreground mb-2">
+                Can I change plans anytime?
+              </h3>
+              <p className="text-muted-foreground">
+                Yes! You can upgrade, downgrade, or cancel your subscription at any time. Changes take effect at your next billing cycle.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold text-foreground mb-2">
+                Which cryptocurrencies are supported?
+              </h3>
+              <p className="text-muted-foreground">
+                We support over 777 cryptocurrencies tracked by CoinGecko, including Bitcoin, Ethereum, and all major altcoins.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold text-foreground mb-2">
+                Is there a free trial?
+              </h3>
+              <p className="text-muted-foreground">
+                Yes! Start with our free plan that includes 1 price alert. Pro plans include a 7-day free trial with unlimited alerts.
+              </p>
+            </div>
+          </div>
+        </motion.div>
+      </main>
+    </div>
+  );
+}

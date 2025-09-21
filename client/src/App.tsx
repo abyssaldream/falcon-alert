@@ -7,6 +7,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { motion, AnimatePresence } from "framer-motion";
 import AuthPage from "@/components/AuthPage";
 import Dashboard from "@/components/Dashboard";
+import PricingPage from "@/components/PricingPage";
+import BlogPage from "@/components/BlogPage";
 import ThemeToggle from "@/components/ThemeToggle";
 import NotFound from "@/pages/not-found";
 
@@ -82,6 +84,8 @@ function Router() {
         >
           <Switch>
             <Route path="/" component={() => <AuthPage onSubmit={handleLogin} />} />
+            <Route path="/pricing" component={() => <PricingPage onLogout={handleLogout} />} />
+            <Route path="/blog" component={() => <BlogPage onLogout={handleLogout} />} />
             <Route component={NotFound} />
           </Switch>
         </motion.div>
@@ -95,6 +99,9 @@ function Router() {
         >
           <Switch>
             <Route path="/" component={() => <Dashboard user={user} onLogout={handleLogout} />} />
+            <Route path="/dashboard" component={() => <Dashboard user={user} onLogout={handleLogout} />} />
+            <Route path="/pricing" component={() => <PricingPage user={user} onLogout={handleLogout} />} />
+            <Route path="/blog" component={() => <BlogPage user={user} onLogout={handleLogout} />} />
             <Route component={NotFound} />
           </Switch>
         </motion.div>
