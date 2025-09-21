@@ -3,7 +3,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
-import { Check, Bell, Zap, Crown, Star } from "lucide-react";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Check, Bell, Zap, Star } from "lucide-react";
 import { motion } from "framer-motion";
 import Navigation from "./Navigation";
 
@@ -44,22 +45,6 @@ const plans = {
       popular: true,
       cta: "Start Free Trial",
       icon: Zap
-    },
-    {
-      name: "Enterprise",
-      price: "Custom",
-      description: "For teams and organizations",
-      features: [
-        "Everything in Pro",
-        "Team management",
-        "API access",
-        "Custom integrations",
-        "Dedicated support",
-        "SLA guarantee"
-      ],
-      popular: false,
-      cta: "Contact Sales",
-      icon: Crown
     }
   ],
   yearly: [
@@ -94,22 +79,6 @@ const plans = {
       popular: true,
       cta: "Start Free Trial",
       icon: Zap
-    },
-    {
-      name: "Enterprise",
-      price: "Custom",
-      description: "For teams and organizations", 
-      features: [
-        "Everything in Pro",
-        "Team management",
-        "API access", 
-        "Custom integrations",
-        "Dedicated support",
-        "SLA guarantee"
-      ],
-      popular: false,
-      cta: "Contact Sales",
-      icon: Crown
     }
   ]
 };
@@ -166,7 +135,7 @@ export default function PricingPage({ user, onLogout }: PricingPageProps) {
         </motion.div>
 
         {/* Pricing Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
           {currentPlans.map((plan, index) => {
             const IconComponent = plan.icon;
             
@@ -251,44 +220,79 @@ export default function PricingPage({ user, onLogout }: PricingPageProps) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.4 }}
-          className="mt-20 text-center"
+          className="mt-20"
         >
-          <h2 className="text-3xl font-bold text-foreground mb-8">
+          <h2 className="text-3xl font-bold text-foreground mb-8 text-center">
             Frequently Asked Questions
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto text-left">
-            <div>
-              <h3 className="text-lg font-semibold text-foreground mb-2">
-                How do price alerts work?
-              </h3>
-              <p className="text-muted-foreground">
-                We monitor cryptocurrency prices every 60 seconds using CoinGecko data. When your target price is reached, you'll get instant notifications via email and SMS.
-              </p>
-            </div>
-            <div>
-              <h3 className="text-lg font-semibold text-foreground mb-2">
-                Can I change plans anytime?
-              </h3>
-              <p className="text-muted-foreground">
-                Yes! You can upgrade, downgrade, or cancel your subscription at any time. Changes take effect at your next billing cycle.
-              </p>
-            </div>
-            <div>
-              <h3 className="text-lg font-semibold text-foreground mb-2">
-                Which cryptocurrencies are supported?
-              </h3>
-              <p className="text-muted-foreground">
-                We support over 777 cryptocurrencies tracked by CoinGecko, including Bitcoin, Ethereum, and all major altcoins.
-              </p>
-            </div>
-            <div>
-              <h3 className="text-lg font-semibold text-foreground mb-2">
-                Is there a free trial?
-              </h3>
-              <p className="text-muted-foreground">
-                Yes! Start with our free plan that includes 1 price alert. Pro plans include a 7-day free trial with unlimited alerts.
-              </p>
-            </div>
+          <div className="max-w-3xl mx-auto">
+            <Accordion type="single" collapsible className="space-y-4">
+              <AccordionItem value="item-1" className="border border-border rounded-lg px-6 py-2">
+                <AccordionTrigger className="text-left hover:no-underline">
+                  <span className="text-lg font-semibold text-foreground">
+                    How do price alerts work?
+                  </span>
+                </AccordionTrigger>
+                <AccordionContent className="text-muted-foreground pb-4">
+                  We monitor cryptocurrency prices every 60 seconds using CoinGecko data. When your target price is reached, you'll get instant notifications via email and SMS. Our system is designed for reliability, ensuring you never miss important price movements.
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="item-2" className="border border-border rounded-lg px-6 py-2">
+                <AccordionTrigger className="text-left hover:no-underline">
+                  <span className="text-lg font-semibold text-foreground">
+                    Can I change plans anytime?
+                  </span>
+                </AccordionTrigger>
+                <AccordionContent className="text-muted-foreground pb-4">
+                  Yes! You can upgrade, downgrade, or cancel your subscription at any time. Changes take effect at your next billing cycle. There are no long-term commitments or hidden fees.
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="item-3" className="border border-border rounded-lg px-6 py-2">
+                <AccordionTrigger className="text-left hover:no-underline">
+                  <span className="text-lg font-semibold text-foreground">
+                    Which cryptocurrencies are supported?
+                  </span>
+                </AccordionTrigger>
+                <AccordionContent className="text-muted-foreground pb-4">
+                  We support over 777 cryptocurrencies tracked by CoinGecko, including Bitcoin, Ethereum, and all major altcoins. Our database is constantly updated to include new tokens and coins as they become available.
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="item-4" className="border border-border rounded-lg px-6 py-2">
+                <AccordionTrigger className="text-left hover:no-underline">
+                  <span className="text-lg font-semibold text-foreground">
+                    Is there a free trial?
+                  </span>
+                </AccordionTrigger>
+                <AccordionContent className="text-muted-foreground pb-4">
+                  Yes! Start with our free plan that includes 1 price alert. Pro plans include a 7-day free trial with unlimited alerts. No credit card required to get started.
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="item-5" className="border border-border rounded-lg px-6 py-2">
+                <AccordionTrigger className="text-left hover:no-underline">
+                  <span className="text-lg font-semibold text-foreground">
+                    How reliable are the notifications?
+                  </span>
+                </AccordionTrigger>
+                <AccordionContent className="text-muted-foreground pb-4">
+                  Our notification system has a 99.9% delivery rate. We use multiple channels (email and SMS) and redundant systems to ensure you receive alerts promptly. All notifications are sent within seconds of price targets being hit.
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="item-6" className="border border-border rounded-lg px-6 py-2">
+                <AccordionTrigger className="text-left hover:no-underline">
+                  <span className="text-lg font-semibold text-foreground">
+                    Can I set multiple alerts for the same coin?
+                  </span>
+                </AccordionTrigger>
+                <AccordionContent className="text-muted-foreground pb-4">
+                  Absolutely! With our Pro plan, you can set unlimited alerts for any coin, including multiple price targets for the same cryptocurrency. This is perfect for implementing complex trading strategies.
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
           </div>
         </motion.div>
       </main>

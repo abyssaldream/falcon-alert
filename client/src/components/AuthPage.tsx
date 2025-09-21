@@ -2,8 +2,9 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Bell, Mail, ArrowRight } from "lucide-react";
+import { Mail, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
+import FalconLogo from "./FalconLogo";
 
 interface AuthPageProps {
   onSubmit?: (email: string) => void;
@@ -35,9 +36,7 @@ export default function AuthPage({ onSubmit }: AuthPageProps) {
       <header className="border-b border-border">
         <div className="container max-w-6xl mx-auto px-4 py-4">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 bg-primary rounded-md flex items-center justify-center">
-              <Bell className="w-4 h-4 text-primary-foreground" />
-            </div>
+            <FalconLogo className="w-8 h-8" />
             <h1 className="text-xl font-semibold text-foreground">
               Falcon Alert
             </h1>
