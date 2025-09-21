@@ -114,7 +114,7 @@ export default function PricingPage({ user, onLogout }: PricingPageProps) {
             Pricing
           </h1>
           <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Choose the best plan for you. Start free and upgrade when you need more alerts.
+            Start free and upgrade when you need more alerts.
           </p>
 
           {/* Billing Toggle */}
@@ -129,16 +129,6 @@ export default function PricingPage({ user, onLogout }: PricingPageProps) {
                 data-testid="switch-billing-period"
                 className="data-[state=checked]:bg-primary scale-110"
               />
-              {isYearly && (
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: [0, 1, 0.5, 1, 0.5, 1] }}
-                  transition={{ duration: 0.8, ease: "easeInOut" }}
-                  className="absolute inset-0 pointer-events-none"
-                >
-                  <Zap className="w-3 h-3 text-yellow-400 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" />
-                </motion.div>
-              )}
             </div>
             <span className={`text-sm font-medium ${isYearly ? 'text-foreground' : 'text-muted-foreground'}`}>
               Yearly
@@ -260,7 +250,7 @@ export default function PricingPage({ user, onLogout }: PricingPageProps) {
                   </span>
                 </AccordionTrigger>
                 <AccordionContent className="text-muted-foreground pb-4">
-                  We monitor cryptocurrency prices every 60 seconds using CoinGecko data. When your target price is reached, you'll get instant notifications via email and SMS. Our system is designed for reliability, ensuring you never miss important price movements.
+                  We monitor cryptocurrency prices using real-time CoinGecko data. When your target price is reached, you'll get instant notifications via email and SMS. Our system is designed for reliability, ensuring you never miss important price movements.
                 </AccordionContent>
               </AccordionItem>
 
