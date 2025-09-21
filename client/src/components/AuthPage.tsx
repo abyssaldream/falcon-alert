@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Mail, ArrowRight } from "lucide-react";
+import { Mail, ArrowRight, Zap, Target, Smartphone, Rocket } from "lucide-react";
 import { motion } from "framer-motion";
 import FalconLogo from "./FalconLogo";
 import Navigation from "./Navigation";
@@ -53,10 +53,10 @@ export default function AuthPage({ onSubmit, user, onLogout }: AuthPageProps) {
 
             {/* Hero Text */}
             <div className="mb-8">
-              <h1 className="text-4xl font-bold text-foreground mb-4">
+              <h1 className="text-4xl font-bold text-foreground mb-4" data-testid="hero-title">
                 Never Miss a Crypto Move Again
               </h1>
-              <h2 className="text-xl text-muted-foreground mb-6">
+              <h2 className="text-xl text-muted-foreground mb-6" data-testid="hero-subtitle">
                 Lightning-fast price alerts for 1,000+ cryptocurrencies
               </h2>
               <p className="text-muted-foreground leading-relaxed">
@@ -69,25 +69,34 @@ export default function AuthPage({ onSubmit, user, onLogout }: AuthPageProps) {
             <div className="space-y-4 mb-8">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="bg-primary/5 border border-primary/10 rounded-lg p-4 text-center">
-                  <div className="text-2xl mb-2">⚡</div>
-                  <div className="text-sm font-medium text-foreground mb-1">Lightning Fast</div>
+                  <div className="w-8 h-8 mx-auto mb-2 bg-primary/10 rounded-lg flex items-center justify-center">
+                    <Zap className="w-4 h-4 text-primary" />
+                  </div>
+                  <div className="text-sm font-medium text-foreground mb-1" data-testid="benefit-lightning-fast">Lightning Fast</div>
                   <div className="text-xs text-muted-foreground">Alerts in under 30 seconds</div>
                 </div>
                 <div className="bg-primary/5 border border-primary/10 rounded-lg p-4 text-center">
-                  <div className="text-2xl mb-2">🎯</div>
-                  <div className="text-sm font-medium text-foreground mb-1">Precision Targets</div>
+                  <div className="w-8 h-8 mx-auto mb-2 bg-primary/10 rounded-lg flex items-center justify-center">
+                    <Target className="w-4 h-4 text-primary" />
+                  </div>
+                  <div className="text-sm font-medium text-foreground mb-1" data-testid="benefit-precision-targets">Precision Targets</div>
                   <div className="text-xs text-muted-foreground">Set exact buy/sell prices</div>
                 </div>
                 <div className="bg-primary/5 border border-primary/10 rounded-lg p-4 text-center">
-                  <div className="text-2xl mb-2">📱</div>
-                  <div className="text-sm font-medium text-foreground mb-1">Multi-Channel</div>
+                  <div className="w-8 h-8 mx-auto mb-2 bg-primary/10 rounded-lg flex items-center justify-center">
+                    <Smartphone className="w-4 h-4 text-primary" />
+                  </div>
+                  <div className="text-sm font-medium text-foreground mb-1" data-testid="benefit-multi-channel">Multi-Channel</div>
                   <div className="text-xs text-muted-foreground">Email & SMS notifications</div>
                 </div>
               </div>
               
               <div className="bg-green-50 dark:bg-green-950/20 border border-green-200 dark:border-green-800/30 rounded-lg p-4">
                 <div className="flex items-center justify-center gap-2 text-sm">
-                  <span className="text-green-600 dark:text-green-400 font-medium">🚀 Join 1,000+ traders</span>
+                  <div className="flex items-center gap-1">
+                    <Rocket className="w-3 h-3 text-green-600 dark:text-green-400" />
+                    <span className="text-green-600 dark:text-green-400 font-medium">Join thousands of traders</span>
+                  </div>
                   <span className="text-muted-foreground">•</span>
                   <span className="text-green-600 dark:text-green-400 font-medium">Start FREE</span>
                   <span className="text-muted-foreground">•</span>
