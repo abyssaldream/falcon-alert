@@ -38,9 +38,8 @@ const plans = {
         "Unlimited price alerts",
         "Email & SMS notifications",
         "Advanced coin search",
-        "Priority support",
-        "Alert history",
-        "Custom price targets"
+        "Priority Support",
+        "Alert History"
       ],
       popular: true,
       cta: "Get Started",
@@ -72,9 +71,8 @@ const plans = {
         "Unlimited price alerts",
         "Email & SMS notifications", 
         "Advanced coin search",
-        "Priority support",
-        "Alert history",
-        "Custom price targets"
+        "Priority Support",
+        "Alert History"
       ],
       popular: true,
       cta: "Get Started",
@@ -89,8 +87,15 @@ export default function PricingPage({ user, onLogout }: PricingPageProps) {
   const currentPlans = isYearly ? plans.yearly : plans.monthly;
 
   const handlePlanSelect = (planName: string) => {
-    console.log(`Selected plan: ${planName}`);
-    // todo: implement plan selection logic
+    if (planName === 'Starter') {
+      console.log('Starter plan selected - no payment needed');
+      // TODO: Create free account
+      return;
+    }
+    
+    // For Pro plan, redirect to checkout with billing period
+    const billingPeriod = isYearly ? 'yearly' : 'monthly';
+    window.location.href = `/checkout?plan=${billingPeriod}`;
   };
 
   return (
@@ -197,7 +202,7 @@ export default function PricingPage({ user, onLogout }: PricingPageProps) {
                       </div>
                       {(plan as any).savings && (
                         <div className="mt-2">
-                          <Badge variant="outline" className="text-chart-1 border-chart-1/20 bg-chart-1/10">
+                          <Badge variant="outline" className="text-green-600 border-green-600/20 bg-green-600/10">
                             {(plan as any).savings}
                           </Badge>
                         </div>
@@ -212,8 +217,8 @@ export default function PricingPage({ user, onLogout }: PricingPageProps) {
                     <ul className="space-y-3">
                       {plan.features.map((feature, featureIndex) => (
                         <li key={featureIndex} className="flex items-start gap-3">
-                          <div className="w-5 h-5 bg-chart-1/10 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
-                            <Check className="w-3 h-3 text-chart-1" />
+                          <div className="w-5 h-5 bg-green-600/10 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <Check className="w-3 h-3 text-green-600" />
                           </div>
                           <span className="text-sm text-foreground">{feature}</span>
                         </li>

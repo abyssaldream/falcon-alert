@@ -9,6 +9,7 @@ import AuthPage from "@/components/AuthPage";
 import Dashboard from "@/components/Dashboard";
 import PricingPage from "@/components/PricingPage";
 import BlogPage from "@/components/BlogPage";
+import CheckoutPage from "@/components/CheckoutPage";
 import ThemeToggle from "@/components/ThemeToggle";
 import NotFound from "@/pages/not-found";
 
@@ -90,6 +91,7 @@ function Router() {
           <Switch>
             <Route path="/" component={() => <AuthPage onSubmit={handleLogin} user={user || undefined} onLogout={handleLogout} />} />
             <Route path="/pricing" component={() => <PricingPage onLogout={handleLogout} />} />
+            <Route path="/checkout" component={() => <CheckoutPage onLogout={handleLogout} />} />
             <Route path="/blog" component={() => <BlogPage onLogout={handleLogout} />} />
             <Route component={NotFound} />
           </Switch>
@@ -106,6 +108,7 @@ function Router() {
             <Route path="/" component={() => <Dashboard user={user} onLogout={handleLogout} />} />
             <Route path="/dashboard" component={() => <Dashboard user={user} onLogout={handleLogout} />} />
             <Route path="/pricing" component={() => <PricingPage user={user} onLogout={handleLogout} />} />
+            <Route path="/checkout" component={() => <CheckoutPage user={user} onLogout={handleLogout} />} />
             <Route path="/blog" component={() => <BlogPage user={user} onLogout={handleLogout} />} />
             <Route component={NotFound} />
           </Switch>
