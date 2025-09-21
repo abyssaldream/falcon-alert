@@ -88,7 +88,7 @@ function Router() {
           transition={{ duration: 0.3 }}
         >
           <Switch>
-            <Route path="/" component={() => <AuthPage onSubmit={handleLogin} />} />
+            <Route path="/" component={() => <AuthPage onSubmit={handleLogin} user={user} onLogout={handleLogout} />} />
             <Route path="/pricing" component={() => <PricingPage onLogout={handleLogout} />} />
             <Route path="/blog" component={() => <BlogPage onLogout={handleLogout} />} />
             <Route component={NotFound} />

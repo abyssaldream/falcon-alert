@@ -5,12 +5,15 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Mail, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import FalconLogo from "./FalconLogo";
+import Navigation from "./Navigation";
 
 interface AuthPageProps {
   onSubmit?: (email: string) => void;
+  user?: { email: string };
+  onLogout?: () => void;
 }
 
-export default function AuthPage({ onSubmit }: AuthPageProps) {
+export default function AuthPage({ onSubmit, user, onLogout }: AuthPageProps) {
   const [email, setEmail] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [isEmailSent, setIsEmailSent] = useState(false);
@@ -32,6 +35,8 @@ export default function AuthPage({ onSubmit }: AuthPageProps) {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
+      <Navigation user={user} onLogout={onLogout} />
+      
       {/* Main Content */}
       <div className="flex-1 flex items-center justify-center px-4 py-12">
         <div className="w-full max-w-lg">
