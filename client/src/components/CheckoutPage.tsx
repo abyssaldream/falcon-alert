@@ -172,7 +172,7 @@ export default function CheckoutPage({ user, onLogout }: CheckoutPageProps) {
                     <span className="text-muted-foreground">
                       {selectedPlan.period}
                     </span>
-                    {selectedPlan.savings && (
+{'savings' in selectedPlan && selectedPlan.savings && (
                       <Badge className="bg-green-600 text-white ml-2">
                         {selectedPlan.savings}
                       </Badge>
@@ -221,7 +221,7 @@ export default function CheckoutPage({ user, onLogout }: CheckoutPageProps) {
                           {selectedPlan.price}
                         </span>
                       </div>
-                      {selectedPlan.savings && (
+                      {'savings' in selectedPlan && selectedPlan.savings && (
                         <div className="flex justify-between items-center mt-2 text-sm">
                           <span className="text-green-600">Yearly Discount</span>
                           <span className="text-green-600 font-medium">
