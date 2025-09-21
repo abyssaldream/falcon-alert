@@ -117,20 +117,38 @@ export default function PricingPage({ user, onLogout }: PricingPageProps) {
             <span className={`text-sm font-medium ${!isYearly ? 'text-foreground' : 'text-muted-foreground'}`}>
               Monthly
             </span>
-            <Switch
-              checked={isYearly}
-              onCheckedChange={setIsYearly}
-              data-testid="switch-billing-period"
-            />
+            <div className="relative">
+              <Switch
+                checked={isYearly}
+                onCheckedChange={setIsYearly}
+                data-testid="switch-billing-period"
+              />
+              {isYearly && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: [0, 1, 0.5, 1, 0.5, 1] }}
+                  transition={{ duration: 0.8, ease: "easeInOut" }}
+                  className="absolute inset-0 pointer-events-none"
+                >
+                  <Zap className="w-4 h-4 text-yellow-400 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" />
+                </motion.div>
+              )}
+            </div>
             <span className={`text-sm font-medium ${isYearly ? 'text-foreground' : 'text-muted-foreground'}`}>
               Yearly
             </span>
             <div className="w-20 flex justify-center">
               {isYearly && (
-                <Badge variant="default" className="bg-chart-1 text-white">
-                  <Star className="w-3 h-3 mr-1" />
-                  Save $2
-                </Badge>
+                <motion.div
+                  initial={{ scale: 0.8, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  transition={{ type: "spring", stiffness: 500, damping: 30 }}
+                >
+                  <Badge variant="default" className="bg-green-600 text-white">
+                    <Star className="w-3 h-3 mr-1" />
+                    Save $2
+                  </Badge>
+                </motion.div>
               )}
             </div>
           </div>
