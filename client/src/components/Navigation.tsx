@@ -120,24 +120,40 @@ export default function Navigation({ user, onLogout }: NavigationProps) {
 
         {/* Mobile Navigation */}
         <div className="md:hidden pb-4">
-          <div className="flex items-center gap-1">
-            {navItems.map((item) => {
-              const isActive = location === item.path || 
-                (item.path === "/" && location === "/dashboard");
-              
-              return (
-                <Link key={item.path} href={item.path}>
-                  <Button
-                    variant={isActive ? "default" : "ghost"}
-                    size="sm"
-                    className="text-xs"
-                    data-testid={`nav-mobile-${item.label.toLowerCase()}`}
-                  >
-                    {item.label}
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-1">
+              {navItems.map((item) => {
+                const isActive = location === item.path || 
+                  (item.path === "/" && location === "/dashboard");
+                
+                return (
+                  <Link key={item.path} href={item.path}>
+                    <Button
+                      variant={isActive ? "default" : "ghost"}
+                      size="sm"
+                      className="text-xs"
+                      data-testid={`nav-mobile-${item.label.toLowerCase()}`}
+                    >
+                      {item.label}
+                    </Button>
+                  </Link>
+                );
+              })}
+            </div>
+            {!user && (
+              <div className="flex items-center gap-2">
+                <Link href="/">
+                  <Button variant="ghost" size="sm" className="text-xs">
+                    Sign In
                   </Button>
                 </Link>
-              );
-            })}
+                <Link href="/pricing">
+                  <Button size="sm" className="text-xs">
+                    Get Started
+                  </Button>
+                </Link>
+              </div>
+            )}
           </div>
         </div>
       </div>

@@ -258,7 +258,7 @@ export default function PricingPage({ user, onLogout }: PricingPageProps) {
                   </span>
                 </AccordionTrigger>
                 <AccordionContent className="text-muted-foreground pb-4">
-                  We support over 777 cryptocurrencies tracked by CoinGecko, including Bitcoin, Ethereum, and all major altcoins. Our database is constantly updated to include new tokens and coins as they become available.
+                  We support over 1,000 cryptocurrencies tracked by CoinGecko, including Bitcoin, Ethereum, and all major altcoins. Our database is constantly updated to include new tokens and coins as they become available.
                 </AccordionContent>
               </AccordionItem>
 

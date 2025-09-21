@@ -63,7 +63,7 @@ export default function AuthPage({ onSubmit }: AuthPageProps) {
             </div>
 
             {/* Free Benefits Highlight */}
-            <div className="bg-primary/5 border border-primary/20 rounded-lg p-4 mb-6">
+            <div className="bg-primary/5 border border-primary/20 rounded-lg p-4 mb-6 mx-auto max-w-sm">
               <h3 className="text-lg font-semibold text-foreground mb-3 text-center">
                 🎉 Start Free Today!
               </h3>
@@ -78,7 +78,7 @@ export default function AuthPage({ onSubmit }: AuthPageProps) {
                 </li>
                 <li className="flex items-center gap-2">
                   <div className="w-1.5 h-1.5 bg-primary rounded-full flex-shrink-0" />
-                  <span>Access to 777+ cryptocurrencies</span>
+                  <span>Access to 1,000+ cryptocurrencies</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <div className="w-1.5 h-1.5 bg-primary rounded-full flex-shrink-0" />
@@ -158,33 +158,40 @@ export default function AuthPage({ onSubmit }: AuthPageProps) {
               </CardContent>
             </Card>
 
-            {/* Features */}
-            <div className="mt-12 space-y-4">
-              <div className="flex items-start gap-3 text-sm">
-                <div className="w-5 h-5 bg-chart-1/10 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <div className="w-2 h-2 bg-chart-1 rounded-full" />
-                </div>
-                <div>
-                  <p className="font-medium text-foreground">Instant Notifications</p>
-                  <p className="text-muted-foreground">Get alerts via email and SMS when prices cross your targets</p>
-                </div>
+            {/* What Makes Falcon Alert Special */}
+            <div className="mt-12 space-y-6">
+              <div className="text-center mb-8">
+                <h3 className="text-xl font-semibold text-foreground mb-2">
+                  Why Choose Falcon Alert?
+                </h3>
+                <p className="text-sm text-muted-foreground">
+                  The smartest way to track cryptocurrency prices
+                </p>
               </div>
-              <div className="flex items-start gap-3 text-sm">
-                <div className="w-5 h-5 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <div className="w-2 h-2 bg-primary rounded-full" />
+              
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div className="text-center p-4 rounded-lg bg-chart-1/5 border border-chart-1/20">
+                  <div className="w-10 h-10 bg-chart-1/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <div className="w-4 h-4 bg-chart-1 rounded-full" />
+                  </div>
+                  <p className="font-medium text-foreground text-sm mb-1">Instant Alerts</p>
+                  <p className="text-muted-foreground text-xs">Get notified the moment your price targets are hit</p>
                 </div>
-                <div>
-                  <p className="font-medium text-foreground">777+ Cryptocurrencies</p>
-                  <p className="text-muted-foreground">Track all major coins powered by CoinGecko data</p>
+                
+                <div className="text-center p-4 rounded-lg bg-primary/5 border border-primary/20">
+                  <div className="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <div className="w-4 h-4 bg-primary rounded-full" />
+                  </div>
+                  <p className="font-medium text-foreground text-sm mb-1">1,000+ Coins</p>
+                  <p className="text-muted-foreground text-xs">Track all major cryptocurrencies and tokens</p>
                 </div>
-              </div>
-              <div className="flex items-start gap-3 text-sm">
-                <div className="w-5 h-5 bg-chart-2/10 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <div className="w-2 h-2 bg-chart-2 rounded-full" />
-                </div>
-                <div>
-                  <p className="font-medium text-foreground">Ultra Fast & Reliable</p>
-                  <p className="text-muted-foreground">60-second price checks with smart deduplication</p>
+                
+                <div className="text-center p-4 rounded-lg bg-chart-2/5 border border-chart-2/20">
+                  <div className="w-10 h-10 bg-chart-2/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <div className="w-4 h-4 bg-chart-2 rounded-full" />
+                  </div>
+                  <p className="font-medium text-foreground text-sm mb-1">Always Reliable</p>
+                  <p className="text-muted-foreground text-xs">99.9% uptime with redundant monitoring systems</p>
                 </div>
               </div>
             </div>
