@@ -83,30 +83,39 @@ export default function Navigation({ user, onLogout }: NavigationProps) {
           </div>
 
           {/* User Menu */}
-          {user ? (
-            <div className="flex items-center gap-3">
-              <div className="hidden sm:flex items-center gap-2 text-sm text-muted-foreground">
-                <User className="w-4 h-4" />
-                <span data-testid="text-user-email">{user.email}</span>
-              </div>
-              <Button 
-                variant="ghost" 
-                size="sm" 
-                onClick={onLogout}
-                data-testid="button-logout"
-                className="gap-2"
-              >
-                <LogOut className="w-4 h-4" />
-                <span className="hidden sm:inline">Sign Out</span>
-              </Button>
-            </div>
-          ) : (
-            <Link href="/pricing">
-              <Button size="sm" data-testid="button-get-started">
-                Get Started
-              </Button>
-            </Link>
-          )}
+          <div className="flex items-center gap-3">
+            {user ? (
+              <>
+                <div className="hidden sm:flex items-center gap-2 text-sm text-muted-foreground">
+                  <User className="w-4 h-4" />
+                  <span data-testid="text-user-email">{user.email}</span>
+                </div>
+                <Button 
+                  variant="ghost" 
+                  size="sm" 
+                  onClick={onLogout}
+                  data-testid="button-logout"
+                  className="gap-2"
+                >
+                  <LogOut className="w-4 h-4" />
+                  <span className="hidden sm:inline">Sign Out</span>
+                </Button>
+              </>
+            ) : (
+              <>
+                <Link href="/">
+                  <Button variant="ghost" size="sm" data-testid="button-sign-in">
+                    Sign In
+                  </Button>
+                </Link>
+                <Link href="/pricing">
+                  <Button size="sm" data-testid="button-get-started">
+                    Get Started
+                  </Button>
+                </Link>
+              </>
+            )}
+          </div>
         </div>
 
         {/* Mobile Navigation */}

@@ -43,7 +43,7 @@ const plans = {
         "Custom price targets"
       ],
       popular: true,
-      cta: "Start Free Trial",
+      cta: "Get Started",
       icon: Zap
     }
   ],
@@ -77,7 +77,7 @@ const plans = {
         "Custom price targets"
       ],
       popular: true,
-      cta: "Start Free Trial",
+      cta: "Get Started",
       icon: Zap
     }
   ]
@@ -125,12 +125,14 @@ export default function PricingPage({ user, onLogout }: PricingPageProps) {
             <span className={`text-sm font-medium ${isYearly ? 'text-foreground' : 'text-muted-foreground'}`}>
               Yearly
             </span>
-            {isYearly && (
-              <Badge variant="default" className="bg-chart-1 text-white">
-                <Star className="w-3 h-3 mr-1" />
-                Save $2
-              </Badge>
-            )}
+            <div className="w-20 flex justify-center">
+              {isYearly && (
+                <Badge variant="default" className="bg-chart-1 text-white">
+                  <Star className="w-3 h-3 mr-1" />
+                  Save $2
+                </Badge>
+              )}
+            </div>
           </div>
         </motion.div>
 
