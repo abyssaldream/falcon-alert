@@ -11,6 +11,7 @@ import PricingPage from "@/components/PricingPage";
 import BlogPage from "@/components/BlogPage";
 import CheckoutPage from "@/components/CheckoutPage";
 import VerifyMagicLink from "@/components/VerifyMagicLink";
+import CryptoTestPage from "@/pages/CryptoTestPage";
 import ThemeToggle from "@/components/ThemeToggle";
 import NotFound from "@/pages/not-found";
 
@@ -45,6 +46,7 @@ function Router() {
           <Switch>
             <Route path="/" component={() => <AuthPage onSubmit={sendMagicLink} user={user || undefined} onLogout={logout} />} />
             <Route path="/verify" component={VerifyMagicLink} />
+            <Route path="/test-crypto" component={CryptoTestPage} />
             <Route path="/pricing" component={() => <PricingPage onLogout={logout} />} />
             <Route path="/checkout" component={() => <CheckoutPage onLogout={logout} />} />
             <Route path="/blog" component={() => <BlogPage onLogout={logout} />} />

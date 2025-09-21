@@ -6,6 +6,7 @@ import Stripe from "stripe";
 import { insertMagicLinkTokenSchema } from "@shared/schema";
 import { randomBytes, createHash } from "node:crypto";
 import sgMail from "@sendgrid/mail";
+import { coinGeckoApi } from "./coinGeckoApi";
 
 const stripeSecretKey = process.env.STRIPE_SECRET_KEY || process.env.TESTING_STRIPE_SECRET_KEY;
 if (!stripeSecretKey) {
@@ -213,6 +214,118 @@ export async function registerRoutes(app: Express): Promise<Server> {
     // TODO: Implement session cleanup
     res.json({ success: true });
   });
+
+  // CoinGecko API Routes
+  
+  // Search for cryptocurrencies
+  app.get("/api/crypto/search", async (req, res) => {
+    try {
+      const { q } = req.query;
+      
+      if (!q || typeof q !== 'string') {
+        return res.status(400).json({ error: "Search query is required" });
+      }
+      
+      if (q.length < 2) {
+        return res.status(400).json({ error: "Search query must be at least 2 characters" });
+      }
+      
+      const results = await coinGeckoApi.searchCoins(q);
+      res.json({ coins: results });
+      
+    } catch (error: any) {
+      console.error('Error searching cryptocurrencies:', error);
+      if (error.message.includes('Rate limit')) {
+        return res.status(429).json({ error: error.message });
+      }
+      res.status(500).json({ error: "Failed to search cryptocurrencies" });
+    }
+  });
+  
+  // Get current prices for specific coins
+  app.post("/api/crypto/prices", async (req, res) => {
+    try {
+      const { coinIds } = req.body;
+      
+      if (!coinIds || !Array.isArray(coinIds) || coinIds.length === 0) {
+        return res.status(400).json({ error: "Coin IDs array is required" });
+      }
+      
+      if (coinIds.length > 50) {
+        return res.status(400).json({ error: "Maximum 50 coins per request" });
+      }
+      
+      const prices = await coinGeckoApi.getPrice(coinIds);
+      res.json({ prices });
+      
+    } catch (error: any) {
+      console.error('Error fetching prices:', error);
+      if (error.message.includes('Rate limit')) {
+        return res.status(429).json({ error: error.message });
+      }
+      res.status(500).json({ error: "Failed to fetch prices" });
+    }
+  });
+  
+  // Get detailed coin information
+  app.get("/api/crypto/coin/:coinId", async (req, res) => {
+    try {
+      const { coinId } = req.params;
+      
+      if (!coinId) {
+        return res.status(400).json({ error: "Coin ID is required" });
+      }
+      
+      const coinDetails = await coinGeckoApi.getCoinDetails(coinId);
+      
+      if (!coinDetails) {
+        return res.status(404).json({ error: "Coin not found" });
+      }
+      
+      res.json({ coin: coinDetails });
+      
+    } catch (error: any) {
+      console.error('Error fetching coin details:', error);
+      if (error.message.includes('Rate limit')) {
+        return res.status(429).json({ error: error.message });
+      }
+      res.status(500).json({ error: "Failed to fetch coin details" });
+    }
+  });
+  
+  // Get market data for multiple coins (for dashboard)
+  app.post("/api/crypto/market-data", async (req, res) => {
+    try {
+      const { coinIds, limit = 10 } = req.body;
+      
+      if (!coinIds || !Array.isArray(coinIds) || coinIds.length === 0) {
+        return res.status(400).json({ error: "Coin IDs array is required" });
+      }
+      
+      const marketData = await coinGeckoApi.getCoinsMarketData(coinIds, 'usd', limit);
+      res.json({ coins: marketData });
+      
+    } catch (error: any) {
+      console.error('Error fetching market data:', error);
+      if (error.message.includes('Rate limit')) {
+        return res.status(429).json({ error: error.message });
+      }
+      res.status(500).json({ error: "Failed to fetch market data" });
+    }
+  });
+  
+  // Get API status (for debugging - development only)
+  if (process.env.NODE_ENV === 'development') {
+    app.get("/api/crypto/status", async (req, res) => {
+      try {
+        const status = coinGeckoApi.getStatus();
+        res.json({ status });
+      } catch (error: any) {
+        console.error('Error getting API status:', error);
+        res.status(500).json({ error: "Failed to get API status" });
+      }
+    });
+  }
   // Stripe checkout session for Pro plan subscriptions
   app.post("/api/create-checkout-session", async (req, res) => {
     try {
