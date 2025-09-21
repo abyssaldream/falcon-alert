@@ -1,7 +1,8 @@
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Bell, LogOut, User } from "lucide-react";
+import { LogOut, User } from "lucide-react";
 import { motion } from "framer-motion";
+import FalconLogo from "./FalconLogo";
 
 interface NavigationProps {
   user?: { email: string };
@@ -28,9 +29,7 @@ export default function Navigation({ user, onLogout }: NavigationProps) {
               whileHover={{ scale: 1.02 }}
               transition={{ type: "spring", stiffness: 400, damping: 17 }}
             >
-              <div className="w-8 h-8 bg-primary rounded-md flex items-center justify-center">
-                <Bell className="w-4 h-4 text-primary-foreground" />
-              </div>
+              <FalconLogo className="w-8 h-8" />
               <h1 className="text-xl font-semibold text-foreground">
                 Falcon Alert
               </h1>
