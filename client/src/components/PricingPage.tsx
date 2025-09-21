@@ -31,7 +31,7 @@ const plans = {
     },
     {
       name: "Pro",
-      price: "$1",
+      price: "$1.99",
       period: "per month",
       description: "Everything you need for serious crypto tracking",
       features: [
@@ -64,9 +64,9 @@ const plans = {
     },
     {
       name: "Pro",
-      price: "$10", 
+      price: "$11.99", 
       period: "per year",
-      savings: "Save $2",
+      savings: "50% OFF",
       description: "Everything you need for serious crypto tracking",
       features: [
         "Unlimited price alerts",
@@ -122,6 +122,7 @@ export default function PricingPage({ user, onLogout }: PricingPageProps) {
                 checked={isYearly}
                 onCheckedChange={setIsYearly}
                 data-testid="switch-billing-period"
+                className="data-[state=checked]:bg-primary scale-110"
               />
               {isYearly && (
                 <motion.div
@@ -130,7 +131,7 @@ export default function PricingPage({ user, onLogout }: PricingPageProps) {
                   transition={{ duration: 0.8, ease: "easeInOut" }}
                   className="absolute inset-0 pointer-events-none"
                 >
-                  <Zap className="w-4 h-4 text-yellow-400 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" />
+                  <Zap className="w-3 h-3 text-yellow-400 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" />
                 </motion.div>
               )}
             </div>
@@ -146,7 +147,7 @@ export default function PricingPage({ user, onLogout }: PricingPageProps) {
                 >
                   <Badge variant="default" className="bg-green-600 text-white">
                     <Star className="w-3 h-3 mr-1" />
-                    Save $2
+                    50% OFF
                   </Badge>
                 </motion.div>
               )}

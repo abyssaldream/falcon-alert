@@ -15,6 +15,10 @@ localPort = 5000
 externalPort = 80
 
 [[ports]]
+localPort = 38141
+externalPort = 3002
+
+[[ports]]
 localPort = 40239
 externalPort = 3000
 
@@ -47,4 +51,4 @@ args = "npm run dev"
 waitForPort = 5000
 
 [agent]
-integrations = ["javascript_sendgrid:1.0.0", "javascript_supabase:1.0.0"]
+integrations = ["javascript_sendgrid:1.0.0", "javascript_supabase:1.0.0", "javascript_stripe:1.0.0"]
