@@ -21,18 +21,19 @@ function Router() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Simulate checking for existing session
-    // todo: remove mock functionality - replace with real Supabase auth check
+    // Check for existing session with persistent authentication
     const checkAuth = async () => {
       setIsLoading(true);
-      // Simulate network delay
-      await new Promise(resolve => setTimeout(resolve, 1000));
       
-      // Check if user was previously authenticated (mock)
+      // Check if user was previously authenticated with persistent storage
       const savedUser = localStorage.getItem('falcon-user');
-      if (savedUser) {
+      const authTimestamp = localStorage.getItem('falcon-auth-timestamp');
+      
+      if (savedUser && authTimestamp) {
+        // User remains authenticated permanently until manual logout
         setUser(JSON.parse(savedUser));
       }
+      
       setIsLoading(false);
     };
 
@@ -47,13 +48,17 @@ function Router() {
     setTimeout(() => {
       const newUser = { email };
       setUser(newUser);
+      // Store user data and authentication timestamp for persistent login
       localStorage.setItem('falcon-user', JSON.stringify(newUser));
+      localStorage.setItem('falcon-auth-timestamp', Date.now().toString());
     }, 2000); // Simulate user clicking magic link
   };
 
   const handleLogout = () => {
     setUser(null);
+    // Clear all authentication data on manual logout
     localStorage.removeItem('falcon-user');
+    localStorage.removeItem('falcon-auth-timestamp');
     console.log('User logged out');
   };
 
