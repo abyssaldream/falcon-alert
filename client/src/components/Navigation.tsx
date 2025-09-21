@@ -101,13 +101,13 @@ export default function Navigation({ user, onLogout }: NavigationProps) {
                   <span className="hidden sm:inline">Sign Out</span>
                 </Button>
               </>
-            ) : (
+            ) : location !== "/" ? (
               <Link href="/">
                 <Button size="sm" data-testid="button-sign-in">
                   Sign In
                 </Button>
               </Link>
-            )}
+            ) : null}
           </div>
         </div>
 
@@ -133,7 +133,7 @@ export default function Navigation({ user, onLogout }: NavigationProps) {
                 );
               })}
             </div>
-            {!user && (
+            {!user && location !== "/" && (
               <Link href="/">
                 <Button size="sm" className="text-xs">
                   Sign In
