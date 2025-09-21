@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import express from "express";
 import { storage } from "./storage";
 import Stripe from "stripe";
-import { insertMagicLinkTokenSchema } from "@shared/schema";
+import { insertMagicLinkTokenSchema, insertPriceAlertSchema } from "@shared/schema";
 import { randomBytes, createHash } from "node:crypto";
 import sgMail from "@sendgrid/mail";
 import { coinGeckoApi } from "./coinGeckoApi";
@@ -326,6 +326,153 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
     });
   }
+
+  // Price Alert endpoints
+  app.post("/api/alerts", async (req, res) => {
+    try {
+      const userId = req.session.userId;
+      if (!userId) {
+        return res.status(401).json({ error: "Authentication required" });
+      }
+
+      // Validate request body
+      const parseResult = insertPriceAlertSchema.safeParse(req.body);
+      if (!parseResult.success) {
+        return res.status(400).json({ 
+          error: "Invalid alert data", 
+          details: parseResult.error.errors 
+        });
+      }
+
+      const alertData = parseResult.data;
+
+      // Check user's alert limits
+      const user = await storage.getUser(userId);
+      if (!user) {
+        return res.status(404).json({ error: "User not found" });
+      }
+
+      const existingAlerts = await storage.getUserPriceAlerts(userId);
+      
+      // Free users can only have 1 alert, Pro users unlimited
+      if (!user.isSubscribed && existingAlerts.length >= 1) {
+        return res.status(403).json({ 
+          error: "Free users can only create 1 price alert. Upgrade to Pro for unlimited alerts.",
+          code: "LIMIT_EXCEEDED"
+        });
+      }
+
+      // Create the alert
+      const alert = await storage.createPriceAlert({ ...alertData, userId });
+      res.status(201).json(alert);
+    } catch (error: any) {
+      console.error('Error creating alert:', error);
+      res.status(500).json({ error: "Failed to create price alert" });
+    }
+  });
+
+  app.get("/api/alerts", async (req, res) => {
+    try {
+      const userId = req.session.userId;
+      if (!userId) {
+        return res.status(401).json({ error: "Authentication required" });
+      }
+
+      const alerts = await storage.getUserPriceAlerts(userId);
+      res.json(alerts);
+    } catch (error: any) {
+      console.error('Error fetching alerts:', error);
+      res.status(500).json({ error: "Failed to fetch price alerts" });
+    }
+  });
+
+  app.patch("/api/alerts/:id", async (req, res) => {
+    try {
+      const userId = req.session.userId;
+      if (!userId) {
+        return res.status(401).json({ error: "Authentication required" });
+      }
+
+      const { id } = req.params;
+      const updates = req.body;
+
+      // Only allow specific fields to be updated with validation
+      const allowedUpdates = ['isActive', 'targetPrice', 'alertType'];
+      const sanitizedUpdates: any = {};
+      
+      for (const [key, value] of Object.entries(updates)) {
+        if (allowedUpdates.includes(key)) {
+          // Validate each field
+          if (key === 'isActive' && typeof value !== 'boolean') {
+            return res.status(400).json({ error: "isActive must be a boolean" });
+          }
+          if (key === 'targetPrice') {
+            const price = Number(value);
+            if (isNaN(price) || price <= 0) {
+              return res.status(400).json({ error: "targetPrice must be a positive number" });
+            }
+            sanitizedUpdates[key] = price.toString();
+          } else if (key === 'alertType' && !['above', 'below'].includes(value as string)) {
+            return res.status(400).json({ error: "alertType must be 'above' or 'below'" });
+          } else {
+            sanitizedUpdates[key] = value;
+          }
+        }
+      }
+
+      if (Object.keys(sanitizedUpdates).length === 0) {
+        return res.status(400).json({ error: "No valid updates provided" });
+      }
+
+      // Verify the alert belongs to the user
+      const existingAlerts = await storage.getUserPriceAlerts(userId);
+      const alertExists = existingAlerts.some(alert => alert.id === id);
+      
+      if (!alertExists) {
+        return res.status(404).json({ error: "Alert not found" });
+      }
+
+      const updatedAlert = await storage.updatePriceAlert(id, sanitizedUpdates);
+      if (!updatedAlert) {
+        return res.status(404).json({ error: "Alert not found" });
+      }
+
+      res.json(updatedAlert);
+    } catch (error: any) {
+      console.error('Error updating alert:', error);
+      res.status(500).json({ error: "Failed to update price alert" });
+    }
+  });
+
+  app.delete("/api/alerts/:id", async (req, res) => {
+    try {
+      const userId = req.session.userId;
+      if (!userId) {
+        return res.status(401).json({ error: "Authentication required" });
+      }
+
+      const { id } = req.params;
+
+      // Verify the alert belongs to the user
+      const existingAlerts = await storage.getUserPriceAlerts(userId);
+      const alertExists = existingAlerts.some(alert => alert.id === id);
+      
+      if (!alertExists) {
+        return res.status(404).json({ error: "Alert not found" });
+      }
+
+      const deleted = await storage.deletePriceAlert(id);
+      if (!deleted) {
+        return res.status(404).json({ error: "Alert not found" });
+      }
+
+      res.json({ success: true });
+    } catch (error: any) {
+      console.error('Error deleting alert:', error);
+      res.status(500).json({ error: "Failed to delete price alert" });
+    }
+  });
+
   // Stripe checkout session for Pro plan subscriptions
   app.post("/api/create-checkout-session", async (req, res) => {
     try {
